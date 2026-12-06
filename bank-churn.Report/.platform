@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "bank-churn"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3a2160f0-9a6a-40fa-b126-2c34bc9c9cba"
+  }
+}

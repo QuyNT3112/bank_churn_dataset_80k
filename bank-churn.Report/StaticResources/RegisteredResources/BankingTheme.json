@@ -1,0 +1,30 @@
+{
+  "name": "BankingChurnTheme",
+  "dataColors": [
+    "#0F2537",
+    "#00A896",
+    "#E63946",
+    "#457B9D",
+    "#F4A261",
+    "#2A9D8F",
+    "#264653",
+    "#E76F51"
+  ],
+  "background": "#F4F6F9",
+  "foreground": "#0F2537",
+  "tableAccent": "#00A896",
+  "good": "#00A896",
+  "neutral": "#F4A261",
+  "bad": "#E63946",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "labels": [
+          {
+            "show": true
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,265 @@
+table bank_churn_dataset_80k
+	lineageTag: 8e116d7f-0b4e-45ff-9fc4-c237a7131610
+
+	measure 'Total Customers' = COUNT('bank_churn_dataset_80k'[id])
+		formatString: #,0
+		lineageTag: 8aebd817-c26f-456b-99a5-d0cb409464f3
+
+	measure 'Churned Customers' = CALCULATE(COUNT('bank_churn_dataset_80k'[id]), 'bank_churn_dataset_80k'[exit] = TRUE())
+		formatString: #,0
+		lineageTag: 0bc81a84-1ee4-4914-b48a-0ba690b2c412
+
+	measure 'Churn Rate' = DIVIDE([Churned Customers], [Total Customers], 0)
+		formatString: 0.00%
+		lineageTag: b90edd08-1dd6-411c-9d13-40df4982d7f4
+
+	measure 'Balance at Risk' = CALCULATE(SUM('bank_churn_dataset_80k'[balance]), 'bank_churn_dataset_80k'[exit] = TRUE())
+		formatString: #,0
+		lineageTag: 0bb30dfe-c241-43f6-81bc-e62f7466a11d
+
+	measure 'Avg Risk Score' = AVERAGE('bank_churn_dataset_80k'[risk_score])
+		formatString: 0.000
+		lineageTag: 0ff2e1d9-690b-4ea8-95a1-55353d739c49
+
+	measure 'Stage 1 - Total Customers' = [Total Customers]
+		formatString: #,0
+		lineageTag: 122f89e8-80f4-41af-8572-3427c6177c04
+
+	measure 'Stage 2 - Retained Customers' = CALCULATE([Total Customers], 'bank_churn_dataset_80k'[exit] = FALSE())
+		formatString: #,0
+		lineageTag: d8ee5494-8ce6-4a71-97fb-88e2210237f2
+
+	measure 'Stage 3 - Medium Risk' = CALCULATE([Total Customers], 'bank_churn_dataset_80k'[exit] = FALSE(), 'bank_churn_dataset_80k'[risk_segment] = "Medium")
+		formatString: #,0
+		lineageTag: d6a8b592-568c-4b1e-8bbe-a075a8fac32e
+
+	measure 'Stage 4 - Priority & Affluent' = CALCULATE([Total Customers], 'bank_churn_dataset_80k'[exit] = FALSE(), 'bank_churn_dataset_80k'[risk_segment] = "Medium", 'bank_churn_dataset_80k'[customer_segment] IN {"Priority", "Affluent"})
+		formatString: #,0
+		lineageTag: f2a45f53-3a7a-4063-ae67-719eed7efc38
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: ede9e855-63a4-474a-b601-d6c5e7a23292
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_sco
+		dataType: int64
+		formatString: 0
+		lineageTag: 0120ba3c-993b-4b8e-8b6d-452b5c527249
+		summarizeBy: sum
+		sourceColumn: credit_sco
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 29fa13ea-1a9a-4472-80ed-01ff0bd9cf7b
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: 2121344c-c0a0-4219-b18b-74727c770fbf
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupation
+		dataType: string
+		lineageTag: 2d1db579-6d7d-4c10-8450-2b904de52c5d
+		summarizeBy: none
+		sourceColumn: occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column balance
+		dataType: int64
+		formatString: #,0
+		lineageTag: fcd2d067-550e-4283-bd44-cad9482087de
+		summarizeBy: sum
+		sourceColumn: balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_ir
+		dataType: int64
+		formatString: #,0
+		lineageTag: d381954c-2a4f-4957-b81f-94b2457d4658
+		summarizeBy: sum
+		sourceColumn: monthly_ir
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: b35dacac-0734-4fc0-a6f1-9e42b5b81ab4
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_province
+		dataType: string
+		lineageTag: 672916b7-8a2a-47a8-8692-4e6142d5913f
+		summarizeBy: none
+		sourceColumn: origin_province
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_ye
+		dataType: int64
+		formatString: 0
+		lineageTag: 058beb72-6a36-47eb-a6db-7519511016bc
+		summarizeBy: sum
+		sourceColumn: tenure_ye
+
+		annotation SummarizationSetBy = Automatic
+
+	column married
+		dataType: int64
+		formatString: 0
+		lineageTag: 68f93d3b-3431-49ea-aedf-6fb1ba0e5eeb
+		summarizeBy: sum
+		sourceColumn: married
+
+		annotation SummarizationSetBy = Automatic
+
+	column nums_card
+		dataType: int64
+		formatString: 0
+		lineageTag: 17c2b973-4037-4059-8f09-69a898789fa5
+		summarizeBy: sum
+		sourceColumn: nums_card
+
+		annotation SummarizationSetBy = Automatic
+
+	column nums_service
+		dataType: int64
+		formatString: 0
+		lineageTag: c1a3d835-ca98-4c29-92a6-5a2601cbb5cd
+		summarizeBy: sum
+		sourceColumn: nums_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_member
+		dataType: boolean
+		lineageTag: 020fbc2b-193f-48bf-9acd-f3d4c2158776
+		summarizeBy: none
+		sourceColumn: active_member
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_active_date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0db79d97-4533-4275-a335-752d2a84fda0
+		summarizeBy: none
+		sourceColumn: last_active_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_transaction_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 77694d71-6911-4a1d-b77e-ad81207111d3
+		summarizeBy: sum
+		sourceColumn: last_transaction_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ab15778b-be03-455b-8b70-1f1ee06ce890
+		summarizeBy: none
+		sourceColumn: created_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column exit
+		dataType: boolean
+		lineageTag: a7d957cf-d508-49d4-9712-59daece855ac
+		summarizeBy: none
+		sourceColumn: exit
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: fc05b27d-ab18-477c-9436-130815812fa7
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column engagement_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ba02e6d-104b-4a07-8cf0-fed7081878e6
+		summarizeBy: sum
+		sourceColumn: engagement_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_level
+		dataType: string
+		lineageTag: 1cfcf47f-f80d-45ca-a79b-dc369bbab4b7
+		summarizeBy: none
+		sourceColumn: loyalty_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column digital_behavior
+		dataType: string
+		lineageTag: 0006ce73-09e0-47f6-8aac-3165f2f0c6d4
+		summarizeBy: none
+		sourceColumn: digital_behavior
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: double
+		formatString: 0.000
+		lineageTag: 3065ed39-c583-4d3f-a65f-4707bc681ec1
+		summarizeBy: sum
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_segment
+		dataType: string
+		lineageTag: df0c7023-55eb-42cd-b456-5f12240fc642
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column cluster_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 063797d2-70d5-4e54-ab82-f0c9aacb171c
+		summarizeBy: sum
+		sourceColumn: cluster_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bank_churn_dataset_80k = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/QuyNT3112/bank_churn_dataset_80k/main/bank_churn_dataset_80k.csv"),[Delimiter=",", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+			    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"id", Int64.Type}, {"credit_sco", Int64.Type}, {"gender", type text}, {"age", Int64.Type}, {"occupation", type text}, {"balance", Int64.Type}, {"monthly_ir", Int64.Type}, {"address", type text}, {"origin_province", type text}, {"tenure_ye", Int64.Type}, {"married", Int64.Type}, {"nums_card", Int64.Type}, {"nums_service", Int64.Type}, {"active_member", type logical}, {"last_active_date", type datetime}, {"last_transaction_month", Int64.Type}, {"created_date", type datetime}, {"exit", type logical}, {"customer_segment", type text}, {"engagement_score", Int64.Type}, {"loyalty_level", type text}, {"digital_behavior", type text}, {"risk_score", type number}, {"risk_segment", type text}, {"cluster_group", Int64.Type}}, "en-GB")
+			in
+			    #"Changed Type"
+
+	annotation PBI_ResultType = Table

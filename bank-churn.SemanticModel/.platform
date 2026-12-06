@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "bank-churn"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "48b6b8e4-6711-4b7a-a974-1fc15f77bded"
+  }
+}
